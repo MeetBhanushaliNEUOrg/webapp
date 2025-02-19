@@ -18,6 +18,7 @@ describe('Health Check API Tests', function() {
             console.log('Database is connected');
         } catch (error) {
             console.log('Database is not connected');
+            console.log('Error: ', error);
             isDBConnected = false;
         }
         server = app.listen(3000);

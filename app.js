@@ -13,16 +13,19 @@ app.use('/', healthCheckRoutes);
 
 const startServer = async () => {
     try {
+        await sequelize.authenticate();
         await sequelize.sync();
     } catch {
         console.log('Unable to connect to DB.');
     }
 }
 
-app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-});
+if(process.env.NODE_ENV !== 'test') {
+    app.listen(port, () => {
+        console.log(`Server running on port ${port}`);
+    });
 
-startServer();
+    startServer();
+}
 
 module.exports = server;

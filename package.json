@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "mocha tests/**/*.test.js"
+    "test": "mocha tests/**/*.test.js --exit"
   },
   "keywords": [],
   "author": "",
@@ -16,8 +16,8 @@
     "sequelize": "^6.37.5"
   },
   "devDependencies": {
-    "chai": "^5.1.2",
-    "mocha": "^11.1.0",
-    "supertest": "^7.0.0"
+    "chai": "^4.3.7",
+    "mocha": "^10.2.0",
+    "supertest": "^6.3.3"
   }
 }
