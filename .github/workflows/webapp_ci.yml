@@ -27,14 +27,18 @@ jobs:
         sudo systemctl enable postgresql
         
         # Creates DB
-        sudo -u postgres psql -c "CREATE DATABASE ${{ secrets.DB_NAME }};"
+        sudo -u postgres psql -c "CREATE DATABASE health_check_test;"
         
         # Creates user
         sudo -u postgres psql -c "CREATE USER ${{ secrets.DB_USERNAME }} WITH PASSWORD '${{ secrets.DB_PASSWORD }}';" 
         
         # Grants access
-        sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE ${{ secrets.DB_NAME }} TO ${{ secrets.DB_USERNAME }};"
-        sudo -u postgres psql -d ${{ secrets.DB_NAME }} -c "GRANT ALL ON SCHEMA public TO ${{ secrets.DB_USERNAME }};"
+        sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE health_check_test TO ${{ secrets.DB_USERNAME }};"
+        sudo -u postgres psql -d health_check_test -c "GRANT ALL ON SCHEMA public TO ${{ secrets.DB_USERNAME }};"
+
+        # Verify database exists
+        echo "Checking if database exists:"
+        sudo -u postgres psql -c "\l" | grep health_check_test
 
     - name: Install dependencies
       run: npm ci
@@ -43,10 +47,14 @@ jobs:
       env:
         DB_USERNAME: ${{ secrets.DB_USERNAME }}
         DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-        DB_NAME: ${{ secrets.DB_NAME }}
+        DB_NAME: health_check_test
         DB_HOST: ${{ secrets.DB_HOST }}
         DB_PORT: ${{ secrets.DB_PORT }}
         PORT: ${{ secrets.PORT }}
         NODE_ENV: test
-
       run: npm test
+    
+    - name: Verify Database Objects
+      run: |
+        echo "Checking if health_check table exists:"
+        sudo -u postgres psql -d health_check_test -c "\dt health_check;"
