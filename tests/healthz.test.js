@@ -59,7 +59,7 @@ describe('Health Check API Tests', function() {
             request(server)
                 .get('/healthz')
                 .send({ 'mode': 'test' })
-                .expect(400)
+                .expect(600)
                 .end(done);
         });
     });
