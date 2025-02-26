@@ -101,5 +101,5 @@ jobs:
             -var "PORT=${{ secrets.PORT }}" \
             -var "APP_USER_GROUP=${{ secrets.APP_USER_GROUP }}" \
             -var "NODE_ENV=${{ secrets.NODE_ENV }}" \
-            -var "AWS_DEMO_ACCOUNT_ID=${{ secrets.AWS_DEMO_ACCOUNT_ID }}"
+            -var "AWS_DEMO_ACCOUNT_ID=${{ secrets.AWS_DEMO_ACCOUNT_ID }}" \
             packer/
