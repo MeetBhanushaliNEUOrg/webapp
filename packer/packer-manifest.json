@@ -98,7 +98,16 @@
       "artifact_id": "us-east-1:ami-02d5ac8f16966764a",
       "packer_run_uuid": "70c3ac45-fac5-ed32-ed2b-83d25f3457bc",
       "custom_data": null
+    },
+    {
+      "name": "ubuntu",
+      "builder_type": "googlecompute",
+      "build_time": 1740276734,
+      "files": null,
+      "artifact_id": "custom-machine-image-2025-02-23-02-06-29",
+      "packer_run_uuid": "658985fa-ceb0-6eff-976e-d62a0b4aa0dd",
+      "custom_data": null
     }
   ],
-  "last_run_uuid": "70c3ac45-fac5-ed32-ed2b-83d25f3457bc"
+  "last_run_uuid": "658985fa-ceb0-6eff-976e-d62a0b4aa0dd"
 }

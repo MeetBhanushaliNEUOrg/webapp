@@ -68,6 +68,11 @@ variable "aws_volume_type" {
   default = "gp2"
 }
 
+variable "AWS_DEMO_ACCOUNT_ID" {
+  type    = string
+  default = env("AWS_DEMO_ACCOUNT_ID")
+}
+
 variable "DB_USERNAME" {
   type    = string
   default = env("DB_USERNAME")

@@ -38,4 +38,42 @@ sudo rm /tmp/systemd.service
 sudo systemctl daemon-reload
 sudo systemctl enable csye6225.service
 
+#GCP changes
+ 
+# Verify they are enabled
+sudo systemctl is-enabled postgresql
+sudo systemctl is-enabled csye6225.service
+ 
+# Create startup verification script
+sudo tee /opt/app/webapp/startup-check.sh << 'EOL'
+#!/bin/bash
+# Wait for PostgreSQL to be ready
+timeout 60 bash -c 'until pg_isready; do sleep 1; done'
+# Start our service
+sudo systemctl start csye6225.service
+EOL
+ 
+sudo chmod +x /opt/app/webapp/startup-check.sh
+ 
+# Add to startup
+sudo tee /etc/systemd/system/startup-check.service << 'EOL'
+[Unit]
+Description=Startup Check Service
+After=postgresql.service
+Wants=postgresql.service
+ 
+[Service]
+Type=oneshot
+ExecStart=/opt/app/webapp/startup-check.sh
+RemainAfterExit=yes
+ 
+[Install]
+WantedBy=multi-user.target
+EOL
+ 
+sudo systemctl enable startup-check.service
+ 
+#GCP verification
+sudo systemctl status csye6225.service
+
 echo "Application deployment complete!"

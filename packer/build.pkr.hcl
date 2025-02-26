@@ -15,7 +15,7 @@ build {
   name = "build-image"
   sources = [
     "source.googlecompute.ubuntu",
-    # "source.amazon-ebs.ubuntu",
+    "source.amazon-ebs.ubuntu",
   ]
 
   provisioner "shell" {
