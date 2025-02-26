@@ -19,11 +19,11 @@ jobs:
         version: '1.9.4'
  
     - name: "Packer Init"
-      run: packer init packer/ami.pkr.hcl
+      run: packer init .
  
     - name: "Check Packer Formatting"
       run: |
-        packer fmt -check -recursive packer/ami.pkr.hcl
+        packer fmt -check -recursive .
         if [ $? -ne 0 ]; then
           echo "Packer template is not properly formatted. Run 'packer fmt' locally and commit changes."
           exit 1
@@ -31,5 +31,5 @@ jobs:
       continue-on-error: false
  
     - name: Validate Packer Template
-      run: packer validate packer/ami.pkr.hcl
+      run: packer validate .
  
