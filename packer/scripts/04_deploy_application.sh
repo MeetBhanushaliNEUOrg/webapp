@@ -7,8 +7,8 @@ REMOTE_APP_DIR="/opt/csye6225"
 echo "Setting up application directory..."
 
 # Create directory and deploy application
-sudo mkdir -p $REMOTE_APP_DIR
-cd $REMOTE_APP_DIR
+sudo mkdir -p $REMOTE_APP_DIR/webapp
+cd $REMOTE_APP_DIR/webapp
 sudo unzip -o /tmp/webapp.zip
 
 # Set appropriate permissions
@@ -16,7 +16,6 @@ sudo chown -R $APP_USER_GROUP: $REMOTE_APP_DIR
 # sudo chmod -R 755 $REMOTE_APP_DIR
 
 # Install node modules
-cd webapp
 sudo npm i --no-progress
 
 # Create env file
