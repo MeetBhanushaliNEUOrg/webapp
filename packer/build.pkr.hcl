@@ -19,14 +19,14 @@ build {
   ]
 
   provisioner "shell" {
-    script = "./scripts/01_install_dependencies.sh"
+    script = "./packer/scripts/01_install_dependencies.sh"
   }
 
   provisioner "shell" {
     environment_vars = [
       "APP_USER_GROUP=${var.APP_USER_GROUP}",
     ]
-    script = "./scripts/02_create_user_group.sh"
+    script = "./packer/scripts/02_create_user_group.sh"
   }
 
   provisioner "shell" {
@@ -35,16 +35,16 @@ build {
       "DB_USERNAME=${var.DB_USERNAME}",
       "DB_PASSWORD=${var.DB_PASSWORD}",
     ]
-    script = "./scripts/03_setup_database.sh"
+    script = "./packer/scripts/03_setup_database.sh"
   }
 
   provisioner "file" {
-    source      = "./webapp.zip"
+    source      = "./packer/webapp.zip"
     destination = "/tmp/webapp.zip"
   }
 
   provisioner "file" {
-    source      = "./systemd.service"
+    source      = "./packer/systemd.service"
     destination = "/tmp/systemd.service"
   }
 
@@ -59,7 +59,7 @@ build {
       "PORT=${var.PORT}",
       "NODE_ENV=${var.NODE_ENV}",
     ]
-    script = "./scripts/04_deploy_application.sh"
+    script = "./packer/scripts/04_deploy_application.sh"
   }
 
   post-processor "manifest" {
