@@ -19,7 +19,7 @@ jobs:
         version: '1.9.4'
  
     - name: "Packer Init"
-      run: packer init .
+      run: packer init packer/
  
     - name: "Check Packer Formatting"
       run: |
