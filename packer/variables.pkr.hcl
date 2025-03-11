@@ -63,10 +63,10 @@ variable "aws_volume_size" {
   default = 8
 }
 
-variable "aws_volume_type" {
-  type    = string
-  default = "gp2"
-}
+# variable "aws_volume_type" {
+#   type    = string
+#   default = "gp2"
+# }
 
 variable "AWS_DEMO_ACCOUNT_ID" {
   type    = string
