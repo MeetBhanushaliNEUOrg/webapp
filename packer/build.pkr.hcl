@@ -35,7 +35,7 @@ build {
       "DB_USERNAME=${var.DB_USERNAME}",
       "DB_PASSWORD=${var.DB_PASSWORD}",
     ]
-    script = "./packer/scripts/03_setup_database.sh"
+     script = "./packer/scripts/03_setup_database.sh"
   }
 
   provisioner "file" {
