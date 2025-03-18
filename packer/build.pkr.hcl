@@ -14,7 +14,6 @@ packer {
 build {
   name = "build-image"
   sources = [
-    "source.googlecompute.ubuntu",
     "source.amazon-ebs.ubuntu",
   ]
 
