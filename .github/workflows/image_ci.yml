@@ -53,12 +53,6 @@ jobs:
           NODE_ENV: test
         run: npm test
 
-      - name: "Create Application Archive"
-        run: |
-          zip -r webapp.zip .
-          mv webapp.zip packer/
-          ls -lah packer/
-
       - name: "Configure AWS Credentials"
         uses: aws-actions/configure-aws-credentials@v1
         with:

@@ -21,6 +21,12 @@ jobs:
     - name: "Packer Init"
       run: packer init packer/
  
+    - name: "Create Application Archive"
+      run: |
+        zip -r webapp.zip .
+        mv webapp.zip packer/
+        ls -lah packer/
+
     - name: "Check Packer Formatting"
       run: |
         packer fmt -check -recursive packer/
