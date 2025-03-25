@@ -2,10 +2,8 @@ const winston = require('winston');
 const fs = require('fs');
 const path = require('path');
  
-// Force using /var/log/webapp directory
 const logDirectory = process.env.LOG_DIR || '/var/log/webapp';
  
-// Ensure log directory exists with proper permissions
 if (!fs.existsSync(logDirectory)) {
   try {
     fs.mkdirSync(logDirectory, { recursive: true });
@@ -15,10 +13,16 @@ if (!fs.existsSync(logDirectory)) {
   }
 }
  
-// Application logger (info, warn, debug)
+// This formats and returns false for error logs
+const errorFilter = winston.format((info) => {
+  return info.level !== 'error' ? info : false;
+});
+ 
+// Info logger without console transport
 const appLogger = winston.createLogger({
   level: 'info',
   format: winston.format.combine(
+    errorFilter(), // MUST come first to filter errors
     winston.format.timestamp(),
     winston.format.printf(({ timestamp, level, message, ...metadata }) => {
       return `${timestamp} [${level}]: ${message} ${
@@ -27,20 +31,14 @@ const appLogger = winston.createLogger({
     })
   ),
   transports: [
-    new winston.transports.Console({ level: 'info' }), // Console for app logs
+    // Remove console transport
     new winston.transports.File({
-      filename: path.join(logDirectory, 'application.log'),
-      level: 'info',
-      format: winston.format.combine(
-        winston.format((info) => (info.level !== 'error' ? info : false))(), // Exclude error-level logs
-        winston.format.timestamp(),
-        winston.format.printf(({ timestamp, level, message }) => `${timestamp} [${level}]: ${message}`)
-      )
+      filename: path.join(logDirectory, 'application.log')
     })
   ]
 });
  
-// Error logger (error only)
+// Error logger without console transport
 const errorLogger = winston.createLogger({
   level: 'error',
   format: winston.format.combine(
@@ -52,15 +50,13 @@ const errorLogger = winston.createLogger({
     })
   ),
   transports: [
-    new winston.transports.Console({ level: 'error' }), // Console for error logs
+    // Remove console transport
     new winston.transports.File({
-      filename: path.join(logDirectory, 'error.log'),
-      level: 'error'
+      filename: path.join(logDirectory, 'error.log')
     })
   ]
 });
  
-// Wrapper methods for logging
 function logRequest(req, res, route, startTime) {
   const responseTime = Date.now() - startTime;
   appLogger.info(`Successfully processed ${route} request`, {
@@ -73,7 +69,6 @@ function logRequest(req, res, route, startTime) {
 }
  
 function logError(error, route) {
-  // Log exclusively to error.log
   errorLogger.error(`Failed to process ${route} request due to an error`, {
     message: error.message,
     stack: error.stack,
@@ -81,12 +76,12 @@ function logError(error, route) {
   });
 }
  
-// Combined logger for backward compatibility
+// Export logger
 const logger = {
   info: (message, meta) => appLogger.info(message, meta),
   warn: (message, meta) => appLogger.warn(message, meta),
   debug: (message, meta) => appLogger.debug(message, meta),
-  error: (message, meta) => errorLogger.error(message, meta) // Route errors exclusively to errorLogger
+  error: (message, meta) => errorLogger.error(message, meta)
 };
  
 module.exports = {
