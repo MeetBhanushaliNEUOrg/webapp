@@ -61,6 +61,17 @@ build {
     script = "./packer/scripts/04_deploy_application.sh"
   }
 
+  provisioner "shell" {
+    inline = [
+      "sudo apt-get update -y",
+      "sudo apt-get install -y curl",
+      "curl -O https://s3.amazonaws.com/amazoncloudwatch-agent/ubuntu/amd64/latest/amazon-cloudwatch-agent.deb",
+      "sudo dpkg -i amazon-cloudwatch-agent.deb || sudo apt-get install -f -y",
+      "sudo systemctl enable amazon-cloudwatch-agent",
+      "sudo systemctl start amazon-cloudwatch-agent"
+    ]
+  }
+
   post-processor "manifest" {
     output     = "packer-manifest.json"
     strip_path = true
