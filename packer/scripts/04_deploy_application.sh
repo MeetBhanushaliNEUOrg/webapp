@@ -75,4 +75,8 @@ sudo systemctl enable startup-check.service
 #GCP verification
 sudo systemctl status csye6225.service
 
+# Create log directory
+sudo mkdir -p /var/log/webapp
+sudo chown -R csye6225:csye6225 /var/log/webapp
+
 echo "Application deployment complete!"
