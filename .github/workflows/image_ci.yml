@@ -42,6 +42,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Prepare Logging Directory
+        run: |
+          mkdir -p ${{ github.workspace }}/logs
+          chmod 755 ${{ github.workspace }}/logs
+
       - name: Run testcases
         env:
           DB_USERNAME: ${{ secrets.DB_USERNAME }}
@@ -51,6 +56,7 @@ jobs:
           DB_PORT: ${{ secrets.DB_PORT }}
           PORT: ${{ secrets.PORT }}
           NODE_ENV: test
+          LOG_DIR: ${{ github.workspace }}/logs
         run: npm test
 
       - name: "Create Application Archive"
