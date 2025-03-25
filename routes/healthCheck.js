@@ -7,7 +7,7 @@ const sequelize = require('../config/database');
 const metricsCollector = require('../config/metrics');
 
 const setHeaders = (req, res, next) => {
-    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate;');
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.setHeader('Pragma', 'no-cache');
     res.setHeader('X-Content-Type-Options', 'nosniff');
     next();
