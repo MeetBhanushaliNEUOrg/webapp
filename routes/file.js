@@ -18,6 +18,13 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
 }).single('file');
  
+// Helper function to log errors with status codes
+function logStatusError(status, message, route, startTime) {
+  const error = new Error(message);
+  logError(error, route);
+  metricsCollector.trackAPICall(route.replace(/\s+/g, ''), Date.now() - startTime, 'error');
+}
+ 
 // POST /v1/file - Upload a file
 router.post('/', (req, res, next) => {
   // Use multer middleware as a function
@@ -27,11 +34,13 @@ router.post('/', (req, res, next) => {
     // Handle multer errors (including multiple files)
     if (err) {
       logError(err, 'File Upload');
+      await metricsCollector.trackAPICall('FileUpload', Date.now() - startTime, 'error');
       return res.status(400).end();
     }
    
     // No file uploaded
     if (!req.file) {
+      logStatusError(400, 'No file provided', 'File Upload', startTime);
       return res.status(400).end();
     }
    
@@ -95,6 +104,7 @@ router.get('/:id', async (req, res) => {
     // Validate UUID format
     const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
     if (!uuidRegex.test(fileId)) {
+      logStatusError(400, `Invalid UUID format: ${fileId}`, 'File Retrieve', startTime);
       return res.status(400).end(); // Invalid UUID format
     }
    
@@ -102,6 +112,7 @@ router.get('/:id', async (req, res) => {
     const fileRecord = await File.findByPk(fileId);
    
     if (!fileRecord) {
+      logStatusError(404, `File not found with ID: ${fileId}`, 'File Retrieve', startTime);
       return res.status(404).end();
     }
  
@@ -138,13 +149,15 @@ router.delete('/:id', async (req, res) => {
     // Validate UUID format
     const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
     if (!uuidRegex.test(fileId)) {
-      return res.status(400).end(); // Invalid UUID format
+      logStatusError(401, `Invalid UUID format: ${fileId}`, 'File Delete', startTime);
+      return res.status(401).end(); // Invalid UUID format
     }
    
     // Get file metadata from database
     const fileRecord = await File.findByPk(fileId);
    
     if (!fileRecord) {
+      logStatusError(404, `File not found with ID: ${fileId}`, 'File Delete', startTime);
       return res.status(404).end();
     }
  
@@ -174,8 +187,17 @@ router.delete('/:id', async (req, res) => {
   }
 });
  
+// Handle missing ID for DELETE
+router.delete('/', (req, res) => {
+  const startTime = Date.now();
+  logStatusError(404, 'No file ID provided for deletion', 'File Delete', startTime);
+  return res.status(404).end();
+});
+ 
 // Add a route handler for base path to prevent HTML error responses
 router.get('/', (req, res) => {
+  const startTime = Date.now();
+  logStatusError(400, 'GET on base path not allowed', 'File Retrieve Base', startTime);
   res.status(400).end();
 });
  

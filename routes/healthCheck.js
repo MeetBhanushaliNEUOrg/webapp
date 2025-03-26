@@ -42,6 +42,12 @@ router.get('/healthz', checkPayload, setHeaders, async (req, res) => {
 });
 
 router.all('/healthz', setHeaders, (req, res) => {
+    const error = new Error(`Method ${req.method} not allowed on health endpoint`);
+    logError(error, 'Health Check - Method Not Allowed');
+
+    // Track the API call with error status
+    metricsCollector.trackAPICall('HealthCheck', 0, 'error');
+
     res.status(405).end();
     next();
 });
