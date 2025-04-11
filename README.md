@@ -82,4 +82,4 @@ curl -v -X PATCH http://localhost:8080/healthz
 ```
 Expected: HTTP 405 Method Not Allowed for all non-GET requests
 
-## Updating readme for ass 06 demo
+## Updating readme for ass 08 demo
