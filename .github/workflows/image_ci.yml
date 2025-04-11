@@ -113,8 +113,8 @@ jobs:
       - name: "Configure AWS Credentials for DEMO account"
         uses: aws-actions/configure-aws-credentials@v1
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID_PACKER_DEV }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY_PACKER_DEV }}
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID_PACKER_DEMO }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY_PACKER_DEMO }}
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: "Create New Launch Template Version"
