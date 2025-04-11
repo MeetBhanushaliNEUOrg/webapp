@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const sequelize = require('./config/database');
 const healthCheckRoutes = require('./routes/healthCheck');
+const cicdRoutes = require('./routes/cicd');
 const fileRoutes = require('./routes/file');
 
 const app = express();
@@ -51,7 +52,8 @@ app.use((req, res, next) => {
   });
 
 app.use(express.json());
-app.use('/', healthCheckRoutes);
+app.use('/healthz', healthCheckRoutes);
+app.use('/cicd', cicdRoutes);
 app.use('/v1/file', fileRoutes);
 
 // Error handling middleware

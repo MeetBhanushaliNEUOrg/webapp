@@ -13,7 +13,7 @@ const setHeaders = (req, res, next) => {
     next();
 };
 
-router.get('/healthz', checkPayload, setHeaders, async (req, res) => {
+router.get('/', checkPayload, setHeaders, async (req, res) => {
 
     const startTime = Date.now(); // Add start time tracking
 
@@ -41,7 +41,7 @@ router.get('/healthz', checkPayload, setHeaders, async (req, res) => {
     }
 });
 
-router.all('/healthz', setHeaders, (req, res) => {
+router.all('/', setHeaders, (req, res) => {
     const error = new Error(`Method ${req.method} not allowed on health endpoint`);
     logError(error, 'Health Check - Method Not Allowed');
 
