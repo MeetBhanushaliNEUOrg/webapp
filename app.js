@@ -54,7 +54,7 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use('/healthz', healthCheckRoutes);
 app.use('/cicd', cicdRoutes);
-app.use('/v1/file', fileRoutes);
+app.use('/v2/file', fileRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
